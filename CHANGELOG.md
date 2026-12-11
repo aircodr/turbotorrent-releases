@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1 (2026-12-11)
+
+### Changé
+- **Débits et tailles en unités décimales** (1 Mo = 1 000 000 octets), comme le Finder, l'Explorateur Windows et les tests de débit. Avant, l'app affichait des « Mo/s » qui étaient en réalité des Mio/s (1 048 576 octets) : les chiffres sont maintenant environ 5 % plus élevés (7 % pour les Go), pour un débit identique.
+
+### Corrigé
+- **Le port n'était jamais ouvert sur les box qui n'annoncent que l'UPnP « IGD v2 »** (Bbox de Bouygues et d'autres) : le moteur ne reconnaissait que la v1 et abandonnait sans message. Sur ces box, les autres clients ne pouvaient donc pas se connecter à l'app, ce qui réduisait le nombre de sources. La v2 est maintenant prise en charge (moteur UPnP embarqué et modifié dans `vendor/librqbit-upnp`), et le port est ouvert en TCP et en UDP (uTP).
+- **macOS : « Too many open files »**. Une app lancée depuis le Finder ne peut ouvrir que 256 fichiers à la fois, et chaque connexion à une source en compte un : au-delà d'environ 250 tentatives de connexion simultanées, les suivantes échouaient (comptées comme des sources mortes), ainsi que la sauvegarde de la DHT et l'UPnP. La limite est relevée à 65 536 au démarrage (notée dans `engine.log`).
+
 ## 0.3.0 (2026-12-11)
 
 ### Ajouté
